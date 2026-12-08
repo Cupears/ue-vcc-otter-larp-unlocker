@@ -4,7 +4,7 @@ Version-agnostic entitlement unlock for [LarpCity](https://github.com/larpcity/l
 
 ## Documentation
 
-Full write-up with install steps and how to compile from source: **[index.html](index.html)** (open in a browser).
+Full write-up with install steps and how to compile from source: **[Live site](https://cupears.github.io/larpcity-dlc-unlocker/)**
 
 ## Quick start
 
@@ -13,3 +13,7 @@ Full write-up with install steps and how to compile from source: **[index.html](
 3. Launch the game
 
 The DLLs are statically linked — no runtime needed. Source: [Koscheiles/larp-mod-loader](https://github.com/Koscheiles/larp-mod-loader) (MIT).
+
+---
+
+**Live documentation:** https://cupears.github.io/larpcity-dlc-unlocker/
