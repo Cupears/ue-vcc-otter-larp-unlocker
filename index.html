@@ -162,40 +162,89 @@
 
 <nav class="toc">
   <div class="nav-group">
-    <div class="nav-group-label purple">Understand</div>
+    <div class="nav-group-label green">Get started</div>
     <div class="nav-buttons">
-      <a class="btn purple" href="#what-this-is">What this is</a>
-      <a class="btn purple" href="#why-does-this-work">Why this works</a>
+      <a class="btn green" href="#what-this-is">What this is</a>
+      <a class="btn green" href="#whats-in-the-package">What's in the package</a>
+      <a class="btn green" href="#install">Install</a>
+      <a class="btn green" href="#verify">Verify it's working</a>
+    </div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label purple">Under the hood</div>
+    <div class="nav-buttons">
+      <a class="btn purple" href="#how-it-works">How it works</a>
+      <a class="btn purple" href="#why-does-this-work">Why it works</a>
       <a class="btn purple" href="#why-its-safe">Why it's safe</a>
     </div>
   </div>
   <div class="nav-group">
-    <div class="nav-group-label green">Get it running</div>
+    <div class="nav-group-label orange">More</div>
     <div class="nav-buttons">
-      <a class="btn green" href="#whats-in-the-package">What's in the package</a>
-      <a class="btn green" href="#install">Install (3 steps)</a>
-      <a class="btn green" href="#verify">Verify it's working</a>
-      <a class="btn green" href="#config-format">Config format</a>
-      <a class="btn green" href="#download">Download</a>
-    </div>
-  </div>
-  <div class="nav-group">
-    <div class="nav-group-label orange">Go deeper</div>
-    <div class="nav-buttons">
-      <a class="btn orange" href="#how-it-works">How it works</a>
+      <a class="btn orange" href="#config-format">Config format</a>
       <a class="btn orange" href="#compile">Compile it yourself</a>
       <a class="btn orange" href="#reference-hashes">Reference hashes</a>
       <a class="btn orange" href="#uninstall">Uninstall</a>
+      <a class="btn orange" href="#download">Download</a>
       <a class="btn orange" href="#credits">Credits</a>
     </div>
   </div>
 </nav>
 
-<div class="cat-divider purple">Understand</div>
+<div class="cat-divider green">Get started</div>
 
 <h2 id="what-this-is">What this is</h2>
 <p>LarpCity runs modern titles fully offline. There is no Xbox Live and no Microsoft Store, so its built-in <code>XStore</code> stub always reports zero owned add-ons. Paid DLC stays locked forever, no matter how you launch the game.</p>
 <p>This project fixes that with a small native proxy DLL. The unlock rides in through <code>xinput1_4.dll</code>, which <code>larp.exe</code> already imports, so nothing inside the runner needs to be patched or replaced.</p>
+
+<h2 id="whats-in-the-package">What's in the package</h2>
+<table>
+  <tr><th>File</th><th>Size</th><th>Purpose</th></tr>
+  <tr><td><a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>xinput1_4.dll</code></a></td><td>112 KB</td><td>Generic XInput proxy + <code>mods\</code> loader. Forwards all 14 XInput exports to System32, loads plugins from <code>mods\</code>.</td></tr>
+  <tr><td><a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>mods\xstore-durables.dll</code></a></td><td>144 KB</td><td>Opt-in entitlement plugin. Reports the Store IDs listed in <code>durables.txt</code> as owned.</td></tr>
+  <tr><td><a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>mods\durables.txt</code></a></td><td>&lt;1 KB</td><td>Config: one 12-character Store ID per line.</td></tr>
+</table>
+<p>Both DLLs are statically linked with <code>/MT</code>. No Visual C++ runtime, no compiler, no dependencies. Recipients just drop them in.</p>
+
+<h2 id="install">Install (3 steps)</h2>
+<p>Everything below is inside the <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip">v1.0.0 release zip</a>. Grab that first, then:</p>
+<ol>
+  <li>Copy <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>xinput1_4.dll</code></a> into your LARP <code>bin\</code> folder, right next to <code>larp.exe</code>.</li>
+  <li>Create a <code>mods\</code> folder next to <code>larp.exe</code> and drop <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>xstore-durables.dll</code></a> and <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>durables.txt</code></a> inside it.</li>
+  <li>Launch the game normally.</li>
+</ol>
+<pre><code>Your-LARP-Folder\
+├── bin\
+│   ├── larp.exe              ← untouched stock LARP
+│   ├── xinput1_4.dll         ← copy from package
+│   └── mods\
+│       ├── xstore-durables.dll
+│       └── durables.txt
+</code></pre>
+
+<h2 id="verify">Verify it's working</h2>
+<p>While the game is running, open PowerShell and run:</p>
+<pre><code>(Get-Process larp).Modules | Where-Object { $_.ModuleName -match 'xinput1_4|xstore-durables' } | Select-Object ModuleName, FileName
+</code></pre>
+<p>Seeing both DLLs loaded from your LARP folder confirms the loader and plugin are active. The plugin also writes a log to <code>bin\mods\xstore-durables.log</code>:</p>
+<pre><code>[xstore-durables] loaded 2 durable ID(s)
+[xstore-durables]   id[0] = XXXXXXXXXXXX
+[xstore-durables]   id[1] = XXXXXXXXXXXX
+[xstore-durables] hooked xstore::VTABLE[71]
+[xstore-durables] query store_id=XXXXXXXXXXXX -&gt; MATCH -&gt; pkg=XXXXXXXX -&gt; VALID (hr=0x00000000)
+[xstore-durables] query store_id=XXXXXXXXXXXX -&gt; MATCH -&gt; pkg=XXXXXXXX -&gt; VALID (hr=0x00000000)
+</code></pre>
+<div class="success"><strong>This exact log</strong> is what a confirmed-working unlock looks like. Both entitlements resolving <code>VALID (hr=0x00000000)</code> means the configured add-ons are live in-game.</div>
+
+<div class="cat-divider purple">Under the hood</div>
+
+<h2 id="how-it-works">How it works under the hood</h2>
+<h3>The proxy</h3>
+<p><code>larp.exe</code> imports <code>xinput1_4.dll</code> directly. The proxy forwards all 14 exports (named functions plus ordinals 100–109) to <code>C:\Windows\System32\xinput1_4.dll</code>, then spawns a helper thread <em>outside the Windows loader lock</em> to load every <code>*.dll</code> and <code>*.asi</code> in the <code>mods\</code> folder. XInput passthrough means gamepad input works exactly like stock.</p>
+<h3>The entitlement plugin</h3>
+<p>The plugin scans <code>larp.exe</code>'s <code>.rdata</code> section for LARP's fixed public GDK GUID pair, the XStore provider (<code>0dd112ac-7c24-448c-b92b-3960fb5bd30c</code>) and interface (<code>b09d803c-2414-4a05-82c6-66dfdc9e9a44</code>). It follows the object pointer to the COM vtable and hooks slot 71 (<code>license_for_durables_async</code>). When LARP asks whether a durable is owned, the plugin checks the configured ID list, resolves the title's own package identifier through LARP's own vtable slots (28/29 for the game license, 65 for the package identifier), and delegates to slot 20, which is LARP's native licensing machinery. No instruction patching, no hardcoded offsets into code, no ABI guessing. Pure public COM contract.</p>
+<h3>Strictly opt-in</h3>
+<p>With no <code>durables.txt</code> configured, the plugin does <strong>nothing at all</strong>; it exits without touching LARP. Delete the files and the install is 100% stock. Nothing is ever written to System32.</p>
 
 <h2 id="why-does-this-work">Why does this work when nothing else does?</h2>
 
@@ -237,60 +286,11 @@
   <strong>Best case:</strong> you never touch anything again. LARP updates and the same DLLs still work. Delete the files and you're back to stock LARP.</p>
 </div>
 
-<div class="cat-divider green">Get it running</div>
-
-<h2 id="whats-in-the-package">What's in the package</h2>
-<table>
-  <tr><th>File</th><th>Size</th><th>Purpose</th></tr>
-  <tr><td><a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>xinput1_4.dll</code></a></td><td>112 KB</td><td>Generic XInput proxy + <code>mods\</code> loader. Forwards all 14 XInput exports to System32, loads plugins from <code>mods\</code>.</td></tr>
-  <tr><td><a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>mods\xstore-durables.dll</code></a></td><td>144 KB</td><td>Opt-in entitlement plugin. Reports the Store IDs listed in <code>durables.txt</code> as owned.</td></tr>
-  <tr><td><a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>mods\durables.txt</code></a></td><td>&lt;1 KB</td><td>Config: one 12-character Store ID per line.</td></tr>
-</table>
-<p>Both DLLs are statically linked with <code>/MT</code>. No Visual C++ runtime, no compiler, no dependencies. Recipients just drop them in.</p>
-
-<h2 id="install">Install (3 steps)</h2>
-<p>Everything below is inside the <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip">v1.0.0 release zip</a>. Grab that first, then:</p>
-<ol>
-  <li>Copy <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>xinput1_4.dll</code></a> into your LARP <code>bin\</code> folder, right next to <code>larp.exe</code>.</li>
-  <li>Create a <code>mods\</code> folder next to <code>larp.exe</code> and drop <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>xstore-durables.dll</code></a> and <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>durables.txt</code></a> inside it.</li>
-  <li>Launch the game normally.</li>
-</ol>
-<pre><code>Your-LARP-Folder\
-├── bin\
-│   ├── larp.exe              ← untouched stock LARP
-│   ├── xinput1_4.dll         ← copy from package
-│   └── mods\
-│       ├── xstore-durables.dll
-│       └── durables.txt
-</code></pre>
-
-<h2 id="verify">Verify it's working</h2>
-<p>While the game is running, open PowerShell and run:</p>
-<pre><code>(Get-Process larp).Modules | Where-Object { $_.ModuleName -match 'xinput1_4|xstore-durables' } | Select-Object ModuleName, FileName
-</code></pre>
-<p>Seeing both DLLs loaded from your LARP folder confirms the loader and plugin are active. The plugin also writes a log to <code>bin\mods\xstore-durables.log</code>:</p>
-<pre><code>[xstore-durables] loaded 2 durable ID(s)
-[xstore-durables]   id[0] = XXXXXXXXXXXX
-[xstore-durables]   id[1] = XXXXXXXXXXXX
-[xstore-durables] hooked xstore::VTABLE[71]
-[xstore-durables] query store_id=XXXXXXXXXXXX -&gt; MATCH -&gt; pkg=XXXXXXXX -&gt; VALID (hr=0x00000000)
-[xstore-durables] query store_id=XXXXXXXXXXXX -&gt; MATCH -&gt; pkg=XXXXXXXX -&gt; VALID (hr=0x00000000)
-</code></pre>
-<div class="success"><strong>This exact log</strong> is what a confirmed-working unlock looks like. Both entitlements resolving <code>VALID (hr=0x00000000)</code> means the configured add-ons are live in-game.</div>
+<div class="cat-divider orange">More</div>
 
 <h2 id="config-format">The config format</h2>
 <p>Open <code>durables.txt</code> in Notepad and add any 12-character Xbox Store ID, one per line. Lines starting with <code>#</code> are comments. That's the entire config format.</p>
 <div class="note"><strong>Where do the Store IDs come from?</strong> Each add-on has a 12-character Store ID, findable from community-maintained lists or LarpCity's own documentation. The plugin has zero hardcoded IDs. Whatever goes in the config is what gets reported.</div>
-
-<div class="cat-divider orange">Go deeper</div>
-
-<h2 id="how-it-works">How it works under the hood</h2>
-<h3>The proxy</h3>
-<p><code>larp.exe</code> imports <code>xinput1_4.dll</code> directly. The proxy forwards all 14 exports (named functions plus ordinals 100–109) to <code>C:\Windows\System32\xinput1_4.dll</code>, then spawns a helper thread <em>outside the Windows loader lock</em> to load every <code>*.dll</code> and <code>*.asi</code> in the <code>mods\</code> folder. XInput passthrough means gamepad input works exactly like stock.</p>
-<h3>The entitlement plugin</h3>
-<p>The plugin scans <code>larp.exe</code>'s <code>.rdata</code> section for LARP's fixed public GDK GUID pair, the XStore provider (<code>0dd112ac-7c24-448c-b92b-3960fb5bd30c</code>) and interface (<code>b09d803c-2414-4a05-82c6-66dfdc9e9a44</code>). It follows the object pointer to the COM vtable and hooks slot 71 (<code>license_for_durables_async</code>). When LARP asks whether a durable is owned, the plugin checks the configured ID list, resolves the title's own package identifier through LARP's own vtable slots (28/29 for the game license, 65 for the package identifier), and delegates to slot 20, which is LARP's native licensing machinery. No instruction patching, no hardcoded offsets into code, no ABI guessing. Pure public COM contract.</p>
-<h3>Strictly opt-in</h3>
-<p>With no <code>durables.txt</code> configured, the plugin does <strong>nothing at all</strong>; it exits without touching LARP. Delete the files and the install is 100% stock. Nothing is ever written to System32.</p>
 
 <h2 id="compile">Compile it yourself</h2>
 <p>The full source lives at <a href="https://github.com/Koscheiles/larp-mod-loader">github.com/Koscheiles/larp-mod-loader</a>. To build from source, you need Windows x64 with either MSVC Build Tools or LLVM:</p>
