@@ -1,0 +1,32 @@
+# ============================================================================
+#  durables.txt - offline XStore entitlement config
+# ============================================================================
+#
+#  WHAT IS THIS FILE?
+#  ------------------
+#  LARP runs offline, so it has no way to ask Microsoft's servers "does this
+#  person own this add-on?" This plugin fills that gap: it tells LARP's
+#  XStore stub to treat whatever Store IDs are listed here as OWNED.
+#
+#  HOW DO I USE IT?
+#  ----------------
+#  1. Rename this file to:  durables.txt   (drop the .example)
+#  2. Put it in:  bin\mods\durables.txt   (right next to xstore-durables.dll)
+#  3. Add your 12-character Store IDs below, one per line.
+#  4. Launch the game. Check bin\mods\xstore-durables.log to confirm.
+#
+#  WHERE DO I FIND STORE IDs?
+#  -------------------------
+#  A Store ID is the 12-character code in an Xbox store URL, for example:
+#      https://apps.microsoft.com/detail/9NBLGGH4Z9XL
+#                                            ^^^^^^^^^^^^
+#  That part right there: 9NBLGGH4Z9XL
+#
+#  Lines starting with # or ; are comments. Blank lines are ignored.
+#
+# ============================================================================
+#  Add your Store IDs below (remove the # in front of the examples):
+# ============================================================================
+
+# 9PN4LLBR8RCH
+# 9PLVSSH8849X
