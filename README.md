@@ -1,10 +1,10 @@
 # Offline DLC Unlocker for LarpCity
 
-Version-agnostic entitlement unlock for [LarpCity](https://github.com/larpcity/larp) — no hash whitelist, no patched `larp.exe`, survives every runner update.
+Version-agnostic entitlement unlock for [LarpCity](https://github.com/larpcity/larp): no hash whitelist, no patched `larp.exe`, survives every runner update.
 
 ## Documentation
 
-Full write-up with install steps and how to compile from source: **[Live site](https://cupears.github.io/larpcity-dlc-unlocker/)**
+Full write-up with install steps and how to compile from source: **[Live site](https://cupears.github.io/ue-vcc-otter-larp-unlocker/)**
 
 ## Quick start
 
@@ -12,8 +12,8 @@ Full write-up with install steps and how to compile from source: **[Live site](h
 2. Create `bin\mods\` and drop `xstore-durables.dll` + `durables.txt` inside
 3. Launch the game
 
-The DLLs are statically linked — no runtime needed. Source: [Koscheiles/larp-mod-loader](https://github.com/Koscheiles/larp-mod-loader) (MIT).
+The DLLs are statically linked, no runtime needed. Source: [Koscheiles/larp-mod-loader](https://github.com/Koscheiles/larp-mod-loader) (MIT).
 
 ---
 
-**Live documentation:** https://cupears.github.io/larpcity-dlc-unlocker/
+**Live documentation:** https://cupears.github.io/ue-vcc-otter-larp-unlocker/
