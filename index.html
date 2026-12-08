@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UE + VCC — Otter Larp Unlocker</title>
+<title>UE + VCC Otter Larp Unlocker</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -144,9 +144,9 @@
 <div class="container">
 
 <header>
-  <h1>UE + VCC — Otter Larp Unlocker</h1>
-  <p class="subtitle">Version-agnostic entitlement unlock — no hash whitelist, no patched <code>larp.exe</code>, survives every runner update</p>
-  <p class="subtitle" style="margin-top: 8px; font-size: 0.95rem;">Why does this work when hash-whitelisted DLLs die on every update? And why is it actually safe? Read the full technical breakdown below.</p>
+  <h1>UE + VCC Otter Larp Unlocker</h1>
+  <p class="subtitle">A version-agnostic entitlement unlock. No hash whitelist, no patched <code>larp.exe</code>, survives every runner update.</p>
+  <p class="subtitle" style="margin-top: 8px; font-size: 0.95rem;">Hash-whitelisted unlock DLLs die every time LARP updates. This one doesn't, and the full breakdown is below.</p>
   <div style="margin-top: 16px;">
     <span class="badge green">v1.0.0</span>
     <span class="badge">Windows x64</span>
@@ -155,7 +155,7 @@
   <p style="margin-top: 16px; margin-bottom: 0;">
     <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"
        style="display: inline-block; background: #238636; color: #fff; padding: 10px 20px; border-radius: 6px; font-weight: 600; text-decoration: none;">
-      ⬇ Download v1.0.0 (.zip — DLLs + config included)
+      ⬇ Download v1.0.0 (DLLs + config included)
     </a>
   </p>
 </header>
@@ -194,28 +194,28 @@
 <div class="cat-divider purple">Understand</div>
 
 <h2 id="what-this-is">What this is</h2>
-<p>LarpCity runs modern titles fully offline — there is no Xbox Live, no Microsoft Store, so its built-in <code>XStore</code> stub always reports zero owned add-ons. That means paid DLC stays locked forever, no matter how you launch the game.</p>
-<p>This project unlocks owned-or-configured add-ons permanently with a tiny native proxy DLL. The unlock rides in through <code>xinput1_4.dll</code>, which <code>larp.exe</code> already imports — so nothing inside the runner ever needs to be patched or replaced.</p>
+<p>LarpCity runs modern titles fully offline. There is no Xbox Live and no Microsoft Store, so its built-in <code>XStore</code> stub always reports zero owned add-ons. Paid DLC stays locked forever, no matter how you launch the game.</p>
+<p>This project fixes that with a small native proxy DLL. The unlock rides in through <code>xinput1_4.dll</code>, which <code>larp.exe</code> already imports, so nothing inside the runner needs to be patched or replaced.</p>
 
 <h2 id="why-does-this-work">Why does this work when nothing else does?</h2>
 
 <h3>The fundamental problem with hash whitelists</h3>
-<p>Most unlock solutions try to match SHA-256 hashes of specific <code>larp.exe</code> builds. This sounds smart until you realize:</p>
+<p>Most unlock solutions try to match SHA-256 hashes of specific <code>larp.exe</code> builds. Sounds smart until you think about it:</p>
 <ul>
   <li>Recompiling LARP from the same source produces a completely different binary</li>
-  <li>Every LARP update changes the hash — even tiny changes break it</li>
+  <li>Every LARP update changes the hash, even tiny changes break it</li>
   <li>You're locked to a single binary version forever</li>
-  <li>Every update = new hash = broken whitelist = ship new DLL</li>
+  <li>Every update means a new hash, a broken whitelist, and a new DLL to ship</li>
 </ul>
-<p>It's like identifying your friend by their photo, except the photo re-renders every time they move. Useless.</p>
+<p>It's like identifying a friend by their photo, except the photo re-renders every time they move. Useless.</p>
 
 <h3>The LarpCity native approach was dead on arrival</h3>
-<p>LarpCity's <code>xstore.rs</code> has a hardcoded <code>license_for(false, block)</code> — it <em>always</em> returns "not owned" for add-ons. The maintainers declined four separate PRs (#1503, #1800, #2655, #749) trying to add native entitlement support. The rights-policy doc (#2425) says LARP can't be trusted to own add-ons natively.</p>
-<p>So the "proper" fix upstream was never an option. The mod loader wasn't a workaround — it was the <em>only</em> mechanism that respected the layer's design.</p>
+<p>LarpCity's <code>xstore.rs</code> has a hardcoded <code>license_for(false, block)</code>: it <em>always</em> returns "not owned" for add-ons. Four separate PRs (#1503, #1800, #2655, #749) tried to add native entitlement support and all four were declined. The rights-policy doc (#2425) says LARP can't be trusted to own add-ons natively.</p>
+<p>So the "proper" upstream fix was never an option. The mod loader wasn't a workaround here, it was the only mechanism that respected the layer's design.</p>
 
 <h3>The vtable hook: why it's actually the correct approach</h3>
-<p>LARP isn't a game engine with version numbers — it's modeling a <strong>console OS API</strong>. And OS APIs are <em>contractually stable</em>. The COM vtable layout IS the public interface. The slots don't change between versions. They're part of the ABI contract.</p>
-<p>This is why the vtable hook works when hashing fails:</p>
+<p>LARP isn't a game engine with version numbers, it's modeling a <strong>console OS API</strong>. OS APIs are contractually stable. The COM vtable layout <em>is</em> the public interface, and those slots don't change between versions. They're part of the ABI contract.</p>
+<p>That's the whole reason the vtable hook survives and hashing doesn't:</p>
 <table>
   <tr><th>Problem</th><th>Hash Whitelist</th><th>vtable Hook</th></tr>
   <tr><td>Version-agnostic</td><td>❌ Locked to one binary</td><td>✅ Works on any version</td></tr>
@@ -223,18 +223,18 @@
   <tr><td>Update-proof</td><td>❌ Breaks on every update</td><td>✅ Survives all updates</td></tr>
   <tr><td>Self-contained</td><td>❌ Needs external patcher</td><td>✅ Lives in separate DLL</td></tr>
 </table>
-<p>Everything else tries to brute-force the binary. This approach respects the public API contract and works <em>with</em> the flow.</p>
+<p>Everything else tries to brute-force the binary. This approach respects the public API contract and works with it.</p>
 
 <h2 id="why-its-safe">Why it's safe</h2>
 <div class="card">
   <p><strong>What it actually does:</strong></p>
   <ul>
-    <li><code>xinput1_4.dll</code> is just a pass-through proxy — it forwards XInput calls to the real System32 one. It adds a mods folder loader and that's it.</li>
-    <li><code>xstore-durables.dll</code> reads your <code>durables.txt</code>, and for Store IDs you've explicitly listed, says "yes, owned." For everything else? <strong>Does nothing.</strong></li>
+    <li><code>xinput1_4.dll</code> is just a pass-through proxy. It forwards XInput calls to the real System32 one, adds a mods folder loader, and that's it.</li>
+    <li><code>xstore-durables.dll</code> reads your <code>durables.txt</code>, and for Store IDs you've explicitly listed it says "yes, owned." For everything else it does <strong>nothing</strong>.</li>
     <li><code>larp.exe</code> is 100% untouched. Your runner stays pristine and self-updates normally.</li>
   </ul>
-  <p style="margin-bottom: 0;"><strong>Worst case:</strong> you typo a Store ID → the game just says "not owned" for that ID. No crash, no corruption.<br>
-  <strong>Best case:</strong> you never need to touch anything again. LARP updates? Same DLLs work. Delete the files → 100% stock LARP.</p>
+  <p style="margin-bottom: 0;"><strong>Worst case:</strong> you typo a Store ID and the game just says "not owned" for that ID. No crash, no corruption.<br>
+  <strong>Best case:</strong> you never touch anything again. LARP updates and the same DLLs still work. Delete the files and you're back to stock LARP.</p>
 </div>
 
 <div class="cat-divider green">Get it running</div>
@@ -246,10 +246,10 @@
   <tr><td><a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>mods\xstore-durables.dll</code></a></td><td>144 KB</td><td>Opt-in entitlement plugin. Reports the Store IDs listed in <code>durables.txt</code> as owned.</td></tr>
   <tr><td><a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>mods\durables.txt</code></a></td><td>&lt;1 KB</td><td>Config: one 12-character Store ID per line.</td></tr>
 </table>
-<p>Both DLLs are statically linked with <code>/MT</code> — no Visual C++ runtime, no compiler, no dependencies. Recipients just drop them in.</p>
+<p>Both DLLs are statically linked with <code>/MT</code>. No Visual C++ runtime, no compiler, no dependencies. Recipients just drop them in.</p>
 
 <h2 id="install">Install (3 steps)</h2>
-<p>Everything below is inside the <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip">v1.0.0 release zip</a> — grab it first, then:</p>
+<p>Everything below is inside the <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip">v1.0.0 release zip</a>. Grab that first, then:</p>
 <ol>
   <li>Copy <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>xinput1_4.dll</code></a> into your LARP <code>bin\</code> folder, right next to <code>larp.exe</code>.</li>
   <li>Create a <code>mods\</code> folder next to <code>larp.exe</code> and drop <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>xstore-durables.dll</code></a> and <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>durables.txt</code></a> inside it.</li>
@@ -280,17 +280,17 @@
 
 <h2 id="config-format">The config format</h2>
 <p>Open <code>durables.txt</code> in Notepad and add any 12-character Xbox Store ID, one per line. Lines starting with <code>#</code> are comments. That's the entire config format.</p>
-<div class="note"><strong>Where do I find the Store IDs?</strong> Each add-on you want has a 12-character Store ID. You can find them from community-maintained lists, or from LarpCity's own documentation. The plugin has zero hardcoded IDs — whatever you put in the config is what gets reported.</div>
+<div class="note"><strong>Where do the Store IDs come from?</strong> Each add-on has a 12-character Store ID, findable from community-maintained lists or LarpCity's own documentation. The plugin has zero hardcoded IDs. Whatever goes in the config is what gets reported.</div>
 
 <div class="cat-divider orange">Go deeper</div>
 
 <h2 id="how-it-works">How it works under the hood</h2>
 <h3>The proxy</h3>
-<p><code>larp.exe</code> imports <code>xinput1_4.dll</code> directly. The proxy forwards all 14 exports — named functions and ordinals 100–109 — to <code>C:\Windows\System32\xinput1_4.dll</code>, then spawns a helper thread <em>outside the Windows loader lock</em> to load every <code>*.dll</code> and <code>*.asi</code> in the <code>mods\</code> folder. XInput passthrough means gamepad input works exactly like stock.</p>
+<p><code>larp.exe</code> imports <code>xinput1_4.dll</code> directly. The proxy forwards all 14 exports (named functions plus ordinals 100–109) to <code>C:\Windows\System32\xinput1_4.dll</code>, then spawns a helper thread <em>outside the Windows loader lock</em> to load every <code>*.dll</code> and <code>*.asi</code> in the <code>mods\</code> folder. XInput passthrough means gamepad input works exactly like stock.</p>
 <h3>The entitlement plugin</h3>
-<p>The plugin scans <code>larp.exe</code>'s <code>.rdata</code> section for LARP's fixed public GDK GUID pair — the XStore provider (<code>0dd112ac-7c24-448c-b92b-3960fb5bd30c</code>) and interface (<code>b09d803c-2414-4a05-82c6-66dfdc9e9a44</code>) — then follows the object pointer to the COM vtable and hooks slot 71 (<code>license_for_durables_async</code>). When LARP asks whether a durable is owned, the plugin checks the configured ID list, resolves the title's own package identifier through LARP's own vtable slots (28/29 for the game license, 65 for the package identifier), and delegates to slot 20 — LARP's native licensing machinery. No instruction patching, no hardcoded offsets into code, no ABI guessing. Pure public COM contract.</p>
+<p>The plugin scans <code>larp.exe</code>'s <code>.rdata</code> section for LARP's fixed public GDK GUID pair, the XStore provider (<code>0dd112ac-7c24-448c-b92b-3960fb5bd30c</code>) and interface (<code>b09d803c-2414-4a05-82c6-66dfdc9e9a44</code>). It follows the object pointer to the COM vtable and hooks slot 71 (<code>license_for_durables_async</code>). When LARP asks whether a durable is owned, the plugin checks the configured ID list, resolves the title's own package identifier through LARP's own vtable slots (28/29 for the game license, 65 for the package identifier), and delegates to slot 20, which is LARP's native licensing machinery. No instruction patching, no hardcoded offsets into code, no ABI guessing. Pure public COM contract.</p>
 <h3>Strictly opt-in</h3>
-<p>With no <code>durables.txt</code> configured, the plugin does <strong>nothing at all</strong> — it exits without touching LARP. Delete the files and the install is 100% stock. Nothing is ever written to System32.</p>
+<p>With no <code>durables.txt</code> configured, the plugin does <strong>nothing at all</strong>; it exits without touching LARP. Delete the files and the install is 100% stock. Nothing is ever written to System32.</p>
 
 <h2 id="compile">Compile it yourself</h2>
 <p>The full source lives at <a href="https://github.com/Koscheiles/larp-mod-loader">github.com/Koscheiles/larp-mod-loader</a>. To build from source, you need Windows x64 with either MSVC Build Tools or LLVM:</p>
@@ -311,8 +311,8 @@ dist\mods\xstore-durables.dll
 dist\mods\durables.example.txt
 </code></pre>
 <p>The repo also ships a mock-based test harness (<code>tests\test_loader.c</code>) that fakes LARP's vtable layout, loads the proxy, and verifies XInput forwarding, plugin loading, and both inert and configured behavior. Run it from the repo root:</p>
-<pre><code>.\dist\test_loader.exe                # inert mode — plugin must NOT hook
-.\dist\test_loader.exe --expect-hook  # configured mode — plugin must hook + resolve IDs
+<pre><code>.\dist\test_loader.exe                # inert mode, plugin must NOT hook
+.\dist\test_loader.exe --expect-hook  # configured mode, plugin must hook + resolve IDs
 </code></pre>
 <div class="note"><strong>One gotcha:</strong> the test's <code>--expect-hook</code> assertions expect the exact test Store IDs <code>9TESTID00001</code> and <code>9testid00002</code> in <code>dist\mods\durables.txt</code>. If you swap in your real IDs first, the harness reports an assertion failure even though the hook works perfectly. Use the test IDs for the harness, real IDs for shipping.</div>
 
@@ -332,14 +332,14 @@ dist\mods\durables.example.txt
 </ul>
 
 <h2 id="download">Download</h2>
-<p>Grab the drop-in package here — both DLLs and the example config are inside:</p>
+<p>Grab the drop-in package here. Both DLLs and the example config are inside:</p>
 <p><a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip">larp-mod-loader-gta6-v1.0.0.zip</a> (GitHub Releases → v1.0.0)</p>
-<p>The release page also has full install instructions. Or browse the <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases">releases page</a> for future versions.</p>
+<p>The release page also has full install instructions. Browse the <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases">releases page</a> for future versions.</p>
 
 <h2 id="credits">Credits</h2>
 <ul>
-  <li><a href="https://github.com/Koscheiles/larp-mod-loader">Koscheiles/larp-mod-loader</a> — original loader + plugin source (MIT)</li>
-  <li><a href="https://github.com/larpcity/larp">LarpCity</a> — the offline Xbox Series compatibility layer</li>
+  <li><a href="https://github.com/Koscheiles/larp-mod-loader">Koscheiles/larp-mod-loader</a>: original loader + plugin source (MIT)</li>
+  <li><a href="https://github.com/larpcity/larp">LarpCity</a>: the offline Xbox Series compatibility layer</li>
 </ul>
 
 <footer>
