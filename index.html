@@ -181,6 +181,7 @@
   <div class="nav-group">
     <div class="nav-group-label orange">More</div>
     <div class="nav-buttons">
+      <a class="btn orange" href="#faq">Works for every exe?</a>
       <a class="btn orange" href="#config-format">Config format</a>
       <a class="btn orange" href="#compile">Compile it yourself</a>
       <a class="btn orange" href="#reference-hashes">Reference hashes</a>
@@ -287,6 +288,15 @@
 </div>
 
 <div class="cat-divider orange">More</div>
+
+<h2 id="faq">Does this work for every exe, or just LARP?</h2>
+<p>Neither half is hardcoded to a filename. The loader and the unlocker answer that question differently:</p>
+<ul>
+  <li><strong>The loader (<code>xinput1_4.dll</code>)</strong> works for basically any app. It's a proxy DLL named after the Windows XInput DLL, so Windows loads it wherever anything loads XInput. There is no filename check. It just scans the <code>mods\</code> folder next to itself and loads whatever plugins live there.</li>
+  <li><strong>The unlocker (<code>xstore-durables.dll</code>)</strong> works for any exe that has the same xstore interface compiled in. It doesn't look at names at all. It scans the host exe for a specific GUID pair (the xstore provider and interface ID), finds the vtable that follows, and hooks the entitlement slot.</li>
+</ul>
+<p>So: another UE/VCC game with the same xstore interface will work, because the GUID pair exists and the hook lands. Any other exe without that interface leaves the plugin completely inert. The failure mode is graceful: no GUID pair found, no hook, game runs untouched. It can't hook something that doesn't have the interface, and it can't break anything that doesn't.</p>
+<p style="margin-bottom: 0;"><strong>The one-liner:</strong> the loader is universal. The unlocker is "any exe with the same interface as LARP."</p>
 
 <h2 id="config-format">The config format</h2>
 <p>Open <code>durables.txt</code> in Notepad and add any 12-character Xbox Store ID, one per line. Lines starting with <code>#</code> are comments. That's the entire config format.</p>
