@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Offline DLC Unlocker for LarpCity</title>
+<meta name="description" content="Version-agnostic entitlement unlock for the LarpCity runner. No hash whitelist, no patched larp.exe — hooks the public COM vtable at runtime.">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -99,6 +100,7 @@
 <header>
   <h1>Offline DLC Unlocker for LarpCity</h1>
   <p class="subtitle">Version-agnostic entitlement unlock — no hash whitelist, no patched <code>larp.exe</code>, survives every runner update</p>
+  <p class="subtitle" style="margin-top: 8px; font-size: 0.95rem;">Why does this work when hash-whitelisted DLLs die on every update? And why is it actually safe? Read the full technical breakdown below.</p>
   <div style="margin-top: 16px;">
     <span class="badge green">v1.0.0</span>
     <span class="badge">Windows x64</span>
@@ -110,10 +112,44 @@
 <p>LarpCity runs modern titles fully offline — there is no Xbox Live, no Microsoft Store, so its built-in <code>XStore</code> stub always reports zero owned add-ons. That means paid DLC stays locked forever, no matter how you launch the game.</p>
 <p>This project unlocks owned-or-configured add-ons permanently with a tiny native proxy DLL. The unlock rides in through <code>xinput1_4.dll</code>, which <code>larp.exe</code> already imports — so nothing inside the runner ever needs to be patched or replaced.</p>
 
-<h2>Why not just use a hash-whitelisted DLL?</h2>
+<h2>Why does this work when nothing else does?</h2>
+
+<h3>The fundamental problem with hash whitelists</h3>
+<p>Most unlock solutions try to match SHA-256 hashes of specific <code>larp.exe</code> builds. This sounds smart until you realize:</p>
+<ul>
+  <li>Recompiling LARP from the same source produces a completely different binary</li>
+  <li>Every LARP update changes the hash — even tiny changes break it</li>
+  <li>You're locked to a single binary version forever</li>
+  <li>Every update = new hash = broken whitelist = ship new DLL</li>
+</ul>
+<p>It's like identifying your friend by their photo, except the photo re-renders every time they move. Useless.</p>
+
+<h3>The LarpCity native approach was dead on arrival</h3>
+<p>LarpCity's <code>xstore.rs</code> has a hardcoded <code>license_for(false, block)</code> — it <em>always</em> returns "not owned" for add-ons. The maintainers declined four separate PRs (#1503, #1800, #2655, #749) trying to add native entitlement support. The rights-policy doc (#2425) says LARP can't be trusted to own add-ons natively.</p>
+<p>So the "proper" fix upstream was never an option. The mod loader wasn't a workaround — it was the <em>only</em> mechanism that respected the layer's design.</p>
+
+<h3>The vtable hook: why it's actually the correct approach</h3>
+<p>LARP isn't a game engine with version numbers — it's modeling a <strong>console OS API</strong>. And OS APIs are <em>contractually stable</em>. The COM vtable layout IS the public interface. The slots don't change between versions. They're part of the ABI contract.</p>
+<p>This is why the vtable hook works when hashing fails:</p>
+<table>
+  <tr><th>Problem</th><th>Hash Whitelist</th><th>vtable Hook</th></tr>
+  <tr><td>Version-agnostic</td><td>❌ Locked to one binary</td><td>✅ Works on any version</td></tr>
+  <tr><td>Fragility</td><td>❌ One byte changes breaks it</td><td>✅ Stable ABI contract</td></tr>
+  <tr><td>Update-proof</td><td>❌ Breaks on every update</td><td>✅ Survives all updates</td></tr>
+  <tr><td>Self-contained</td><td>❌ Needs external patcher</td><td>✅ Lives in separate DLL</td></tr>
+</table>
+<p>Everything else tries to brute-force the binary. This approach respects the public API contract and works <em>with</em> the flow.</p>
+
+<h2>Why it's safe</h2>
 <div class="card">
-  <p>The common alternative hardcodes SHA-256 hashes of specific <code>larp.exe</code> builds. The moment the runner updates — or you use a custom build — the hashes stop matching and the unlock silently dies.</p>
-  <p style="margin-bottom: 0;">This loader takes a different approach: it hooks LARP's <em>public COM vtable</em> at runtime. The interface contract is fixed and version-agnostic, so the same two DLLs work with every LarpCity release, forever.</p>
+  <p><strong>What it actually does:</strong></p>
+  <ul>
+    <li><code>xinput1_4.dll</code> is just a pass-through proxy — it forwards XInput calls to the real System32 one. It adds a mods folder loader and that's it.</li>
+    <li><code>xstore-durables.dll</code> reads your <code>durables.txt</code>, and for Store IDs you've explicitly listed, says "yes, owned." For everything else? <strong>Does nothing.</strong></li>
+    <li><code>larp.exe</code> is 100% untouched. Your runner stays pristine and self-updates normally.</li>
+  </ul>
+  <p style="margin-bottom: 0;"><strong>Worst case:</strong> you typo a Store ID → the game just says "not owned" for that ID. No crash, no corruption.<br>
+  <strong>Best case:</strong> you never need to touch anything again. LARP updates? Same DLLs work. Delete the files → 100% stock LARP.</p>
 </div>
 
 <h2>What's in the package</h2>
