@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offline DLC Unlocker for LarpCity</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0d1117;
+    color: #c9d1d9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+  header {
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 32px;
+    margin-bottom: 40px;
+  }
+  h1 { color: #f0f6fc; font-size: 2rem; margin-bottom: 12px; }
+  h2 { color: #f0f6fc; font-size: 1.4rem; margin: 48px 0 16px; border-bottom: 1px solid #21262d; padding-bottom: 8px; }
+  h3 { color: #f0f6fc; font-size: 1.1rem; margin: 28px 0 12px; }
+  p { margin-bottom: 16px; }
+  .subtitle { color: #8b949e; font-size: 1.1rem; }
+  code {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.85em;
+    color: #79c0ff;
+  }
+  pre {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 16px;
+    overflow-x: auto;
+    margin: 16px 0;
+    font-size: 0.85em;
+    line-height: 1.5;
+  }
+  pre code { background: none; border: none; padding: 0; color: #c9d1d9; }
+  .card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+  .badge {
+    display: inline-block;
+    background: #1f6feb;
+    color: #fff;
+    border-radius: 2em;
+    padding: 2px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+  .badge.green { background: #238636; }
+  .badge.orange { background: #9e6a03; }
+  a { color: #58a6ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  ul, ol { margin: 0 0 16px 24px; }
+  li { margin-bottom: 8px; }
+  .note {
+    border-left: 4px solid #9e6a03;
+    background: rgba(158, 106, 3, 0.1);
+    padding: 12px 20px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .success {
+    border-left: 4px solid #238636;
+    background: rgba(35, 134, 54, 0.1);
+    padding: 12px 20px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  th, td { border: 1px solid #30363d; padding: 10px 14px; text-align: left; font-size: 0.9rem; }
+  th { background: #161b22; color: #f0f6fc; }
+  footer {
+    border-top: 1px solid #30363d;
+    margin-top: 64px;
+    padding-top: 24px;
+    color: #8b949e;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Offline DLC Unlocker for LarpCity</h1>
+  <p class="subtitle">Version-agnostic entitlement unlock — no hash whitelist, no patched <code>larp.exe</code>, survives every runner update</p>
+  <div style="margin-top: 16px;">
+    <span class="badge green">v1.0.0</span>
+    <span class="badge">Windows x64</span>
+    <span class="badge orange">No runtime needed</span>
+  </div>
+</header>
+
+<h2>What this is</h2>
+<p>LarpCity runs modern titles fully offline — there is no Xbox Live, no Microsoft Store, so its built-in <code>XStore</code> stub always reports zero owned add-ons. That means paid DLC stays locked forever, no matter how you launch the game.</p>
+<p>This project unlocks owned-or-configured add-ons permanently with a tiny native proxy DLL. The unlock rides in through <code>xinput1_4.dll</code>, which <code>larp.exe</code> already imports — so nothing inside the runner ever needs to be patched or replaced.</p>
+
+<h2>Why not just use a hash-whitelisted DLL?</h2>
+<div class="card">
+  <p>The common alternative hardcodes SHA-256 hashes of specific <code>larp.exe</code> builds. The moment the runner updates — or you use a custom build — the hashes stop matching and the unlock silently dies.</p>
+  <p style="margin-bottom: 0;">This loader takes a different approach: it hooks LARP's <em>public COM vtable</em> at runtime. The interface contract is fixed and version-agnostic, so the same two DLLs work with every LarpCity release, forever.</p>
+</div>
+
+<h2>What's in the package</h2>
+<table>
+  <tr><th>File</th><th>Size</th><th>Purpose</th></tr>
+  <tr><td><code>xinput1_4.dll</code></td><td>112 KB</td><td>Generic XInput proxy + <code>mods\</code> loader. Forwards all 14 XInput exports to System32, loads plugins from <code>mods\</code>.</td></tr>
+  <tr><td><code>mods\xstore-durables.dll</code></td><td>144 KB</td><td>Opt-in entitlement plugin. Reports the Store IDs listed in <code>durables.txt</code> as owned.</td></tr>
+  <tr><td><code>mods\durables.txt</code></td><td>&lt;1 KB</td><td>Config: one 12-character Store ID per line.</td></tr>
+</table>
+<p>Both DLLs are statically linked with <code>/MT</code> — no Visual C++ runtime, no compiler, no dependencies. Recipients just drop them in.</p>
+
+<h2>Install (3 steps)</h2>
+<ol>
+  <li>Copy <code>xinput1_4.dll</code> into your LARP <code>bin\</code> folder, right next to <code>larp.exe</code>.</li>
+  <li>Create a <code>mods\</code> folder next to <code>larp.exe</code> and drop <code>xstore-durables.dll</code> and <code>durables.txt</code> inside it.</li>
+  <li>Launch the game normally.</li>
+</ol>
+<pre><code>Your-LARP-Folder\
+├── bin\
+│   ├── larp.exe              ← untouched stock LARP
+│   ├── xinput1_4.dll         ← copy from package
+│   └── mods\
+│       ├── xstore-durables.dll
+│       └── durables.txt
+</code></pre>
+
+<h2>Verify it's working</h2>
+<p>While the game is running, open PowerShell and run:</p>
+<pre><code>(Get-Process larp).Modules | Where-Object { $_.ModuleName -match 'xinput1_4|xstore-durables' } | Select-Object ModuleName, FileName
+</code></pre>
+<p>Seeing both DLLs loaded from your LARP folder confirms the loader and plugin are active. The plugin also writes a log to <code>bin\mods\xstore-durables.log</code>:</p>
+<pre><code>[xstore-durables] loaded 2 durable ID(s)
+[xstore-durables]   id[0] = XXXXXXXXXXXX
+[xstore-durables]   id[1] = XXXXXXXXXXXX
+[xstore-durables] hooked xstore::VTABLE[71]
+[xstore-durables] query store_id=XXXXXXXXXXXX -&gt; MATCH -&gt; pkg=XXXXXXXX -&gt; VALID (hr=0x00000000)
+[xstore-durables] query store_id=XXXXXXXXXXXX -&gt; MATCH -&gt; pkg=XXXXXXXX -&gt; VALID (hr=0x00000000)
+</code></pre>
+<div class="success"><strong>This exact log</strong> is what a confirmed-working unlock looks like. Both entitlements resolving <code>VALID (hr=0x00000000)</code> means the configured add-ons are live in-game.</div>
+
+<h2>The config format</h2>
+<p>Open <code>durables.txt</code> in Notepad and add any 12-character Xbox Store ID, one per line. Lines starting with <code>#</code> are comments. That's the entire config format.</p>
+<div class="note"><strong>Where do I find the Store IDs?</strong> Each add-on you want has a 12-character Store ID. You can find them from community-maintained lists, or from LarpCity's own documentation. The plugin has zero hardcoded IDs — whatever you put in the config is what gets reported.</div>
+
+<h2>How it works under the hood</h2>
+<h3>The proxy</h3>
+<p><code>larp.exe</code> imports <code>xinput1_4.dll</code> directly. The proxy forwards all 14 exports — named functions and ordinals 100–109 — to <code>C:\Windows\System32\xinput1_4.dll</code>, then spawns a helper thread <em>outside the Windows loader lock</em> to load every <code>*.dll</code> and <code>*.asi</code> in the <code>mods\</code> folder. XInput passthrough means gamepad input works exactly like stock.</p>
+<h3>The entitlement plugin</h3>
+<p>The plugin scans <code>larp.exe</code>'s <code>.rdata</code> section for LARP's fixed public GDK GUID pair — the XStore provider (<code>0dd112ac-7c24-448c-b92b-3960fb5bd30c</code>) and interface (<code>b09d803c-2414-4a05-82c6-66dfdc9e9a44</code>) — then follows the object pointer to the COM vtable and hooks slot 71 (<code>license_for_durables_async</code>). When LARP asks whether a durable is owned, the plugin checks the configured ID list, resolves the title's own package identifier through LARP's own vtable slots (28/29 for the game license, 65 for the package identifier), and delegates to slot 20 — LARP's native licensing machinery. No instruction patching, no hardcoded offsets into code, no ABI guessing. Pure public COM contract.</p>
+<h3>Strictly opt-in</h3>
+<p>With no <code>durables.txt</code> configured, the plugin does <strong>nothing at all</strong> — it exits without touching LARP. Delete the files and the install is 100% stock. Nothing is ever written to System32.</p>
+
+<h2>Compile it yourself</h2>
+<p>The full source lives at <a href="https://github.com/Koscheiles/larp-mod-loader">github.com/Koscheiles/larp-mod-loader</a>. To build from source, you need Windows x64 with either MSVC Build Tools or LLVM:</p>
+<pre><code># Clone
+git clone https://github.com/Koscheiles/larp-mod-loader
+cd larp-mod-loader
+
+# Build with MSVC on PATH
+.\build.ps1
+
+# Or with LLVM
+winget install LLVM.LLVM
+# then set INCLUDE/LIB for the compiler and run build.ps1 -LlvmBin "C:\Program Files\LLVM\bin"
+</code></pre>
+<p>Output lands in <code>dist\</code>:</p>
+<pre><code>dist\xinput1_4.dll
+dist\mods\xstore-durables.dll
+dist\mods\durables.example.txt
+</code></pre>
+<p>The repo also ships a mock-based test harness (<code>tests\test_loader.c</code>) that fakes LARP's vtable layout, loads the proxy, and verifies XInput forwarding, plugin loading, and both inert and configured behavior. Run it from the repo root:</p>
+<pre><code>.\dist\test_loader.exe                # inert mode — plugin must NOT hook
+.\dist\test_loader.exe --expect-hook  # configured mode — plugin must hook + resolve IDs
+</code></pre>
+<div class="note"><strong>One gotcha:</strong> the test's <code>--expect-hook</code> assertions expect the exact test Store IDs <code>9TESTID00001</code> and <code>9testid00002</code> in <code>dist\mods\durables.txt</code>. If you swap in your real IDs first, the harness reports an assertion failure even though the hook works perfectly. Use the test IDs for the harness, real IDs for shipping.</div>
+
+<h2>Reference hashes</h2>
+<table>
+  <tr><th>File</th><th>SHA-256</th></tr>
+  <tr><td><code>xinput1_4.dll</code></td><td><code style="font-size:0.75em;">df1aca8b6bb6733d72542dbafe472994790e359315be00e237b6d2f9d65203d9</code></td></tr>
+  <tr><td><code>mods\xstore-durables.dll</code></td><td><code style="font-size:0.75em;">ef36bd2d24d3e75ae3cb18b0cc4e83fcca2c546861b4fffa9efb5bbccbe2de6a</code></td></tr>
+</table>
+
+<h2>Uninstall / disable</h2>
+<ul>
+  <li><strong>Temporarily disable all mods:</strong> set <code>LARP_MODS_DISABLE=1</code></li>
+  <li><strong>Disable just the unlock:</strong> delete or empty <code>durables.txt</code></li>
+  <li><strong>Full uninstall:</strong> delete <code>bin\xinput1_4.dll</code> and the <code>mods\</code> folder. Done.</li>
+</ul>
+
+<h2>Credits</h2>
+<ul>
+  <li><a href="https://github.com/Koscheiles/larp-mod-loader">Koscheiles/larp-mod-loader</a> — original loader + plugin source (MIT)</li>
+  <li><a href="https://github.com/larpcity/larp">LarpCity</a> — the offline Xbox Series compatibility layer</li>
+</ul>
+
+<footer>
+  <p>Built and tested on LarpCity v1.2.6-rc.1 (Windows NVIDIA). The unlock is version-agnostic and confirmed working with the community runner build.</p>
+</footer>
+
+</div>
+</body>
+</html>
