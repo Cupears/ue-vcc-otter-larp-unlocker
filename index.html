@@ -153,7 +153,7 @@
     <span class="badge orange">No runtime needed</span>
   </div>
   <p style="margin-top: 16px; margin-bottom: 0;">
-    <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"
+    <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/ue-vcc-otter-larp-unlocker-v1.0.0.zip"
        style="display: inline-block; background: #238636; color: #fff; padding: 10px 20px; border-radius: 6px; font-weight: 600; text-decoration: none;">
       ⬇ Download v1.0.0 (DLLs + config included)
     </a>
@@ -201,17 +201,17 @@
 <h2 id="whats-in-the-package">What's in the package</h2>
 <table>
   <tr><th>File</th><th>Size</th><th>Purpose</th></tr>
-  <tr><td><a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>xinput1_4.dll</code></a></td><td>112 KB</td><td>Generic XInput proxy + <code>mods\</code> loader. Forwards all 14 XInput exports to System32, loads plugins from <code>mods\</code>.</td></tr>
-  <tr><td><a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>mods\xstore-durables.dll</code></a></td><td>144 KB</td><td>Opt-in entitlement plugin. Reports the Store IDs listed in <code>durables.txt</code> as owned.</td></tr>
-  <tr><td><a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>mods\durables.txt</code></a></td><td>&lt;1 KB</td><td>Config: one 12-character Store ID per line.</td></tr>
+  <tr><td><a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/ue-vcc-otter-larp-unlocker-v1.0.0.zip"><code>xinput1_4.dll</code></a></td><td>112 KB</td><td>Generic XInput proxy + <code>mods\</code> loader. Forwards all 14 XInput exports to System32, loads plugins from <code>mods\</code>.</td></tr>
+  <tr><td><a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/ue-vcc-otter-larp-unlocker-v1.0.0.zip"><code>mods\xstore-durables.dll</code></a></td><td>144 KB</td><td>Opt-in entitlement plugin. Reports the Store IDs listed in <code>durables.txt</code> as owned.</td></tr>
+  <tr><td><a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/ue-vcc-otter-larp-unlocker-v1.0.0.zip"><code>mods\durables.txt</code></a></td><td>&lt;1 KB</td><td>Config: one 12-character Store ID per line.</td></tr>
 </table>
 <p>Both DLLs are statically linked with <code>/MT</code>. No Visual C++ runtime, no compiler, no dependencies. Recipients just drop them in.</p>
 
 <h2 id="install">Install (3 steps)</h2>
-<p>Everything below is inside the <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip">v1.0.0 release zip</a>. Grab that first, then:</p>
+<p>Everything below is inside the <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/ue-vcc-otter-larp-unlocker-v1.0.0.zip">v1.0.0 release zip</a>. Grab that first, then:</p>
 <ol>
-  <li>Copy <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>xinput1_4.dll</code></a> into your LARP <code>bin\</code> folder, right next to <code>larp.exe</code>.</li>
-  <li>Create a <code>mods\</code> folder next to <code>larp.exe</code> and drop <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>xstore-durables.dll</code></a> and <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip"><code>durables.txt</code></a> inside it.</li>
+  <li>Copy <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/ue-vcc-otter-larp-unlocker-v1.0.0.zip"><code>xinput1_4.dll</code></a> into your LARP <code>bin\</code> folder, right next to <code>larp.exe</code>.</li>
+  <li>Create a <code>mods\</code> folder next to <code>larp.exe</code> and drop <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/ue-vcc-otter-larp-unlocker-v1.0.0.zip"><code>xstore-durables.dll</code></a> and <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/ue-vcc-otter-larp-unlocker-v1.0.0.zip"><code>durables.txt</code></a> inside it.</li>
   <li>Launch the game normally.</li>
 </ol>
 <pre><code>Your-LARP-Folder\
@@ -327,7 +327,7 @@ dist\mods\durables.example.txt
 <div class="note"><strong>One gotcha:</strong> the test's <code>--expect-hook</code> assertions expect the exact test Store IDs <code>9TESTID00001</code> and <code>9testid00002</code> in <code>dist\mods\durables.txt</code>. If you swap in your real IDs first, the harness reports an assertion failure even though the hook works perfectly. Use the test IDs for the harness, real IDs for shipping.</div>
 
 <h2 id="reference-hashes">Reference hashes</h2>
-<p>Verify your downloads against the <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip">release zip</a>:</p>
+<p>Verify your downloads against the <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/ue-vcc-otter-larp-unlocker-v1.0.0.zip">release zip</a>:</p>
 <table>
   <tr><th>File</th><th>SHA-256</th></tr>
   <tr><td><code>xinput1_4.dll</code></td><td><code style="font-size:0.75em;">df1aca8b6bb6733d72542dbafe472994790e359315be00e237b6d2f9d65203d9</code></td></tr>
@@ -343,7 +343,7 @@ dist\mods\durables.example.txt
 
 <h2 id="download">Download</h2>
 <p>Grab the drop-in package here. Both DLLs and the example config are inside:</p>
-<p><a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/larp-mod-loader-gta6-v1.0.0.zip">larp-mod-loader-gta6-v1.0.0.zip</a> (GitHub Releases → v1.0.0)</p>
+<p><a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/download/v1.0.0/ue-vcc-otter-larp-unlocker-v1.0.0.zip">ue-vcc-otter-larp-unlocker-v1.0.0.zip</a> (GitHub Releases → v1.0.0)</p>
 <p>The release page also has full install instructions. Browse the <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases">releases page</a> for future versions.</p>
 
 <h2 id="credits">Credits</h2>
