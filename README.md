@@ -12,7 +12,7 @@ Full write-up with install steps and how to compile from source: **[Live site](h
 2. Create `bin\mods\` and drop `xstore-durables.dll` + `durables.txt` inside
 3. Launch the game
 
-**Ai was used to help make this. Local AI. No chatgpt or Claude)**
+**Local AI helped make this project. ChatGPT and Claude were not used.**
 
 The DLLs are statically linked, no runtime needed. Source: [Koscheiles/larp-mod-loader](https://github.com/Koscheiles/larp-mod-loader) (MIT).
 
