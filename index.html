@@ -283,6 +283,10 @@
   <strong>Best case:</strong> you never touch anything again. LARP updates and the same DLLs still work. Delete the files and you're back to stock LARP.</p>
 </div>
 
+<h3>Why Windows Defender may flag the DLLs</h3>
+<p>The game loads <code>xinput1_4.dll</code> from its own folder. That DLL forwards controller calls to Windows and loads the mod. The mod DLL changes how the running game checks DLC ownership. Malware and crack tools can use similar patterns, so an antivirus may flag the expected mod behavior. A warning alone leaves the safety of the specific file uncertain.</p>
+<p>If Defender flags a file, check the detection name and affected file in <a href="https://support.microsoft.com/en-us/windows/security/windows-security/protection-history-in-the-windows-security-app">Protection History</a>. Compare the file's SHA-256 with the <a href="#reference-hashes">release hashes and VirusTotal reports</a> below. A matching hash identifies the release file. If you believe the warning is a false positive, <a href="https://www.microsoft.com/en-us/wdsi/filesubmission">submit the exact flagged file to Microsoft for review</a>.</p>
+
 <div class="cat-divider orange">More</div>
 
 <h2 id="faq">Does this work for every exe, or just LARP?</h2>
@@ -322,12 +326,14 @@ dist\mods\durables.example.txt
 </code></pre>
 <div class="note"><strong>One gotcha:</strong> the test's <code>--expect-hook</code> assertions expect the exact test Store IDs <code>9TESTID00001</code> and <code>9testid00002</code> in <code>dist\mods\durables.txt</code>. If you swap in your real IDs first, the harness reports an assertion failure even though the hook works perfectly. Use the test IDs for the harness, real IDs for shipping.</div>
 
-<h2 id="reference-hashes">Reference hashes</h2>
-<p>Verify your downloads against the <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/tag/v1.0.0">files listed on the release page</a>:</p>
+<h2 id="reference-hashes">Release hashes and VirusTotal reports</h2>
+<p>These SHA-256 hashes are for the four files inside the <a href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/tag/v1.0.0">v1.0.0 ZIP</a>. Check your copy against the matching row. VirusTotal reports show results from multiple scanners and can change over time.</p>
 <table>
-  <tr><th>File</th><th>SHA-256</th></tr>
-  <tr><td><code>xinput1_4.dll</code></td><td><code style="font-size:0.75em;">df1aca8b6bb6733d72542dbafe472994790e359315be00e237b6d2f9d65203d9</code></td></tr>
-  <tr><td><code>mods\xstore-durables.dll</code></td><td><code style="font-size:0.75em;">ef36bd2d24d3e75ae3cb18b0cc4e83fcca2c546861b4fffa9efb5bbccbe2de6a</code></td></tr>
+  <tr><th>File</th><th>SHA-256</th><th>VirusTotal</th></tr>
+  <tr><td><code>xinput1_4.dll</code></td><td><code style="font-size:0.75em;">df1aca8b6bb6733d72542dbafe472994790e359315be00e237b6d2f9d65203d9</code></td><td><a href="https://www.virustotal.com/gui/file/df1aca8b6bb6733d72542dbafe472994790e359315be00e237b6d2f9d65203d9" aria-label="VirusTotal report for xinput1_4.dll">View report</a></td></tr>
+  <tr><td><code>xstore-durables.dll</code></td><td><code style="font-size:0.75em;">ef36bd2d24d3e75ae3cb18b0cc4e83fcca2c546861b4fffa9efb5bbccbe2de6a</code></td><td><a href="https://www.virustotal.com/gui/file/ef36bd2d24d3e75ae3cb18b0cc4e83fcca2c546861b4fffa9efb5bbccbe2de6a" aria-label="VirusTotal report for xstore-durables.dll">View report</a></td></tr>
+  <tr><td><code>durables.txt</code></td><td><code style="font-size:0.75em;">2ade0bf54fa75bcc0b36a4d24848902d2bc1f056efb76b670724f21f8615cdf4</code></td><td><a href="https://www.virustotal.com/gui/file/2ade0bf54fa75bcc0b36a4d24848902d2bc1f056efb76b670724f21f8615cdf4" aria-label="VirusTotal report for durables.txt">View report</a></td></tr>
+  <tr><td><code>durables.example.txt</code></td><td><code style="font-size:0.75em;">788727909010988f3317748b4add724d438c1318879c426a6440978c772ccb01</code></td><td><a href="https://www.virustotal.com/gui/file/788727909010988f3317748b4add724d438c1318879c426a6440978c772ccb01" aria-label="VirusTotal report for durables.example.txt">View report</a></td></tr>
 </table>
 
 <h2 id="uninstall">Uninstall / disable</h2>
