@@ -161,6 +161,7 @@
       <a class="btn green" href="#what-this-is">What this is</a>
       <a class="btn green" href="#whats-in-the-package">What's in the package</a>
       <a class="btn green" href="#install">Install</a>
+      <a class="btn green" href="#vodka">VODKA build</a>
       <a class="btn green" href="#verify">Verify it's working</a>
     </div>
   </div>
@@ -219,6 +220,26 @@
 
 <p id="download"><a class="btn green" href="https://github.com/Cupears/ue-vcc-otter-larp-unlocker/releases/tag/v1.0.0">View v1.0.0 release</a></p>
 
+<h2 id="vodka">VODKA build — built-in setup</h2>
+<p>VODKA can answer DLC license checks using its built-in <code>LARP_OWNED</code> setting. This Windows method needs no GitHub plugin or replacement <code>xinput1_4.dll</code>. Keep VODKA's own files in place.</p>
+<ol>
+  <li>Open PowerShell and save the IDs for your Windows user. This replaces the current value of <code>LARP_OWNED</code>, so include any other IDs you want to keep.</li>
+</ol>
+<pre><code>[Environment]::SetEnvironmentVariable("LARP_OWNED", "9PN4LLBR8RCH,9PLVSSH8849X", "User")</code></pre>
+<p>The first ID is the Ultimate Edition Upgrade and the second is the Vice City Pack. For UE only, use <code>9PN4LLBR8RCH</code>.</p>
+<ol start="2">
+  <li>Save your game and close VODKA. Fully exit your launcher, including its tray icon if present. Reopen the launcher and start VODKA so it can inherit the setting.</li>
+  <li>Check the new game log. With AmericasLauncher, look in <code>%LOCALAPPDATA%\AmericasLauncher\logs\game.log</code>. Other launchers may show the log in their own log folder or console.</li>
+</ol>
+<pre><code>store: durable licence asked store_id=9PN4LLBR8RCH owned=true
+store: durable licence asked store_id=9PLVSSH8849X owned=true</code></pre>
+<div class="success">The VODKA test returned <code>owned=true</code> for both IDs, and the shops opened in game.</div>
+<div class="note">If the log shows <code>owned=false</code> or <code>owned=[]</code>, check whether the launcher overrides the setting. If your VODKA launcher offers Ultimate Edition and Vice City Pack toggles, enable them there and relaunch.</div>
+<p>A valid license response does not confirm every reward has appeared. The <a href="https://dbox.tools/store/products/9PN4LLBR8RCH/">product listing</a> lists the Dinka Enduro as one of Jason's safehouse vehicles. Check the safehouse in story mode. The exact delivery conditions were not verified.</p>
+<h3>Remove the Windows setting</h3>
+<p>Run this command, then restart the launcher and VODKA again.</p>
+<pre><code>[Environment]::SetEnvironmentVariable("LARP_OWNED", $null, "User")</code></pre>
+
 <h2 id="verify">Verify it's working</h2>
 <p>While the game is running, open PowerShell and run:</p>
 <pre><code>(Get-Process larp).Modules | Where-Object { $_.ModuleName -match 'xinput1_4|xstore-durables' } | Select-Object ModuleName, FileName
@@ -255,7 +276,8 @@
 </ul>
 <p>It's like identifying a friend by their photo, except the photo re-renders every time they move. Useless.</p>
 
-<h3>The LarpCity native approach was dead on arrival</h3>
+<h3>Why older LarpCity builds needed the plugin</h3>
+<p>VODKA supports its own <code>LARP_OWNED</code> setting. See the <a href="#vodka">VODKA setup</a> for that build.</p>
 <p>LarpCity's <code>xstore.rs</code> has a hardcoded <code>license_for(false, block)</code>: it <em>always</em> returns "not owned" for add-ons. Four separate PRs (#1503, #1800, #2655, #749) tried to add native entitlement support and all four were declined. The rights-policy doc (#2425) says LARP can't be trusted to own add-ons natively.</p>
 <p>So the "proper" upstream fix was never an option. The mod loader wasn't a workaround here, it was the only mechanism that respected the layer's design.</p>
 
